@@ -15,6 +15,7 @@
         --sans: "Heebo", "Assistant", "Segoe UI", "Arial Hebrew", "Noto Sans Hebrew", system-ui, Arial, sans-serif;
         --x-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
         --x-navy: #0b1f3a;
+        --x-surface-2: light-dark(#f6f8fb, #11243c);
         --x-head: light-dark(#0b1f3a, #16304f);
         --x-bg: light-dark(#f2f5f9, #07121f);
         --x-surface: light-dark(#ffffff, #0e1f35);
@@ -45,44 +46,68 @@
       .page { padding-top: 0; }
       button, input, select { font-family: inherit; }
 
-      /* header */
-      .x-hero { position: relative; isolation: isolate; margin-inline: calc(50% - 50vw); background: var(--x-navy); color: #f2f6fb; }
-      .x-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; z-index: -2; }
-      .x-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to left, rgb(7 22 41 / 0.95) 0%, rgb(11 31 58 / 0.82) 55%, rgb(11 31 58 / 0.45) 100%); }
-      .x-hero__in { max-width: var(--page-max); margin: 0 auto; padding: 22px var(--gutter) 62px; display: grid; gap: 14px; }
-      .x-brandrow { display: flex; align-items: center; gap: 18px; }
-      .x-logo { flex: none; height: 76px; aspect-ratio: 320 / 210; border-radius: 10px; overflow: hidden; border: 1px solid rgb(0 200 255 / 0.35); }
-      .x-logo img { width: 100%; height: 100%; object-fit: cover; }
-      .x-hero h1 { font: var(--weight-bold) clamp(23px, 3vw, 34px)/1.2 var(--sans); }
-      .x-hero__sub { margin-top: 4px; font: var(--type-small); color: rgb(242 246 251 / 0.88); }
-      .x-hero__sub b { color: #fff; }
-      .x-about summary { display: inline-flex; align-items: center; min-height: 32px; cursor: pointer; font: var(--type-small); color: #bff0f6; text-decoration: underline; text-underline-offset: 3px; }
-      .x-about p { max-width: 90ch; margin-top: 6px; font: var(--type-small); color: rgb(242 246 251 / 0.92); }
+      /* hero */
+      .x-hero { position: relative; isolation: isolate; overflow: hidden; margin-inline: calc(50% - 50vw); margin-top: 0; background: var(--x-navy); color: #f2f6fb; }
+      .x-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+      .x-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to left, rgb(7 22 41 / 0.94) 0%, rgb(11 31 58 / 0.8) 50%, rgb(11 31 58 / 0.5) 100%), linear-gradient(to top, rgb(7 22 41 / 0.95) 0%, transparent 55%); }
+      .x-hero__in { max-width: var(--page-max); margin: 0 auto; padding: clamp(32px, 5vw, 60px) var(--gutter) 120px; display: grid; gap: 14px; justify-items: start; }
+      .x-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: var(--r-pill); background: #10284a; border: 1px solid #3a557a; font: var(--type-tag); color: #d8f6fa; }
+      .x-eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--x-teal-strong); }
+      .x-brandrow { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 24px); }
+      .x-logo { display: block; flex: none; height: 120px; aspect-ratio: 766 / 502; border-radius: 12px; overflow: hidden; border: 1px solid rgba(0, 200, 255, 0.35); box-shadow: 0 0 18px rgba(0, 200, 255, 0.22), 0 8px 24px rgb(7 22 41 / 0.35); }
+      .x-logo img { height: 100%; width: 100%; object-fit: cover; display: block; }
+      .x-hero h1 { font: var(--weight-bold) clamp(28px, 4.2vw, 46px)/1.15 var(--sans); max-width: 24ch; }
+      .x-hero__sub { font: var(--weight-regular) var(--size-lede)/1.45 var(--sans); color: rgb(242 246 251 / 0.9); max-width: 72ch; }
+      .x-stamps { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-stamp { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-pill); background: #10284a; border: 1px solid #34507a; font: var(--type-caption); color: #dbe5f1; }
+      .x-stamp svg { width: 14px; height: 14px; color: var(--x-teal-strong); flex: none; }
+      .x-stamp b { color: #fff; font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; }
+      .x-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
+      .x-btn { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 8px 16px; border-radius: 10px; border: 1px solid transparent; font: var(--type-label); text-decoration: none; cursor: pointer; transition: background var(--dur-quick) ease, filter var(--dur-quick) ease; }
+      .x-btn svg { width: 16px; height: 16px; flex: none; }
+      .x-btn--primary { background: var(--x-teal-strong); color: #04202a; }
+      .x-btn--primary:hover { filter: brightness(1.1); }
+      .x-btn--ghost { background: #10284a; color: #fff; border-color: #6a84a8; }
+      .x-btn--ghost:hover { background: #1a3a66; }
       .x-hero :focus-visible { outline-color: #fff; }
 
-      /* clickable figures */
-      .main.x-app { gap: 20px; }
-      .x-kpis { position: relative; z-index: 3; margin-top: -56px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
-      .x-kpi { --k: var(--x-ink); display: grid; gap: 2px; align-content: start; padding: 12px 14px; border: 1px solid var(--x-line); border-radius: 12px; background: var(--x-surface); color: var(--x-ink); text-align: right; cursor: pointer; box-shadow: 0 6px 18px rgb(7 22 41 / 0.12); transition: border-color var(--dur-quick) ease; }
-      .x-kpi:hover { border-color: var(--x-teal); }
-      .x-kpi[aria-pressed="true"] { border-color: var(--x-teal); box-shadow: inset 0 0 0 2px var(--x-teal); }
-      .x-kpi--red { --k: var(--x-red); }
+      .x-about summary { display: inline-flex; align-items: center; min-height: 36px; cursor: pointer; font: var(--type-label); color: #bff0f6; text-decoration: underline; text-underline-offset: 4px; }
+      .x-about p { max-width: 95ch; margin-top: 6px; padding-inline-start: 12px; border-inline-start: 2px solid var(--x-teal-strong); font: var(--weight-regular) var(--size-small)/1.6 var(--sans); color: rgb(242 246 251 / 0.92); }
+
+      .main.x-app { gap: 28px; }
+      /* KPI tiles */
+      .x-kpis { position: relative; z-index: 3; margin-top: -92px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+      .x-kpi { --k: var(--x-teal); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 2px; align-items: center; padding: 16px; border-radius: 14px; background: light-dark(rgb(255 255 255 / 0.86), rgb(14 31 53 / 0.84)); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); color: var(--x-ink); font: inherit; text-align: right; cursor: pointer; border: 1px solid light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.1)); box-shadow: 0 12px 32px rgb(7 22 41 / 0.2); }
       .x-kpi--gold { --k: var(--x-gold); }
-      .x-kpi--green { --k: var(--x-green); }
-      .x-kpi b { font: var(--weight-bold) 27px/1.15 var(--sans); font-variant-numeric: tabular-nums; color: var(--k); }
-      .x-kpi span { font: var(--type-caption); color: var(--x-ink-2); }
+      .x-kpi--red { --k: var(--x-red); }
+      .x-kpi__icon { grid-row: 1 / span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: color-mix(in srgb, var(--k) 14%, transparent); color: var(--k); }
+      .x-kpi__icon svg { width: 22px; height: 22px; }
+      .x-kpi__fig { font: var(--weight-bold) clamp(24px, 2.4vw, 30px)/1.1 var(--sans); font-variant-numeric: tabular-nums; color: var(--x-ink); }
+      .x-kpi--gold .x-kpi__fig, .x-kpi--red .x-kpi__fig { color: var(--k); }
+      .x-kpi__label { font: var(--type-caption); color: var(--x-ink-2); }
 
-      /* countries */
-      .x-board { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-      .x-cc { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--x-line); border-radius: 10px; background: var(--x-surface); color: var(--x-ink); font: var(--type-label); cursor: pointer; white-space: nowrap; }
-      .x-cc:hover { border-color: var(--x-teal); }
-      .x-cc[aria-pressed="true"] { border-color: var(--x-teal); box-shadow: inset 0 0 0 1px var(--x-teal); background: color-mix(in srgb, var(--x-teal) 10%, var(--x-surface)); }
-      .x-cc b { font-variant-numeric: tabular-nums; }
-      .x-cc small { color: var(--x-gold); font: var(--type-tag); }
-      .x-zero { flex-basis: 100%; font: var(--type-caption); color: var(--x-ink-2); }
-      .x-fl { display: block; width: 22px; height: 15px; object-fit: contain; border-radius: 2px; border: 1px solid rgb(0 0 0 / 0.14); box-sizing: content-box; flex: none; }
+      .x-kpi:hover { box-shadow: 0 12px 32px rgb(7 22 41 / 0.2), inset 0 0 0 1px var(--x-teal); }
+      .x-kpi[aria-pressed="true"] { box-shadow: 0 12px 32px rgb(7 22 41 / 0.2), inset 0 0 0 2px var(--x-teal); }
+
+      /* regional board */
+      .x-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+      .x-cc { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "flag name n" "bar bar bar" "foot foot foot"; align-items: center; gap: 10px; padding: 14px; border: 1px solid var(--x-line); border-radius: 12px; background: var(--x-surface); color: var(--x-ink); font: inherit; text-align: right; cursor: pointer; transition: border-color var(--dur-quick) ease, box-shadow var(--dur-quick) ease, transform var(--dur-quick) ease; }
+      .x-cc:hover { border-color: var(--x-teal); box-shadow: 0 6px 18px rgb(11 31 58 / 0.1); transform: translateY(-1px); }
+      .x-fl { display: block; width: 20px; height: 14px; object-fit: contain; border-radius: 2px; border: 1px solid rgb(0 0 0 / 0.14); box-sizing: content-box; flex: none; }
+      .x-cc__flag .x-fl { width: 28px; height: 19px; }
       .x-fl.is-np { border: 0; border-radius: 0; }
+      .x-cc__name { grid-area: name; font: var(--type-label); }
+      .x-cc__n { grid-area: n; font: var(--weight-bold) 22px/1 var(--sans); font-variant-numeric: tabular-nums; }
+      .x-cc__bar { grid-area: bar; height: 5px; border-radius: 3px; background: var(--x-slate); overflow: hidden; }
+      .x-cc__bar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(to left, var(--x-teal-strong), #3b82f6); }
+      .x-cc__foot { grid-area: foot; display: flex; justify-content: space-between; gap: 8px; font: var(--type-caption); color: var(--x-ink-2); font-variant-numeric: tabular-nums; }
+      .x-cc__new { color: var(--x-gold); font-weight: var(--weight-medium); }
+      .x-cc[aria-pressed="true"] { border-color: var(--x-teal); box-shadow: inset 0 0 0 1px var(--x-teal); background: color-mix(in srgb, var(--x-teal) 9%, var(--x-surface)); }
+      .x-cc.is-zero { cursor: default; background: transparent; border-style: dashed; color: var(--x-ink-2); }
+      .x-cc.is-zero:hover { transform: none; box-shadow: none; border-color: var(--x-line); }
+      .x-cc.is-zero .x-cc__flag { filter: grayscale(1); opacity: 0.55; }
 
+      .x-cc__flag { grid-area: flag; display: inline-flex; line-height: 1; }
       /* filter bar */
       .x-filters { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: minmax(180px, 1.6fr) repeat(5, minmax(0, 1fr)) auto auto; gap: 8px; align-items: end; padding: 10px; border: 1px solid var(--x-line); border-radius: 12px; background: var(--x-surface); box-shadow: 0 4px 14px rgb(7 22 41 / 0.08); }
       .x-field { display: grid; gap: 2px; min-width: 0; }
@@ -162,9 +187,11 @@
       .x-dl .x-wide { grid-column: 1 / -1; }
 
       /* coverage */
-      .x-sechead { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 10px; }
-      .x-sechead h2 { font: var(--weight-bold) var(--size-heading)/1.3 var(--sans); }
+      .x-sechead { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 14px; }
+      .x-sechead h2 { display: flex; align-items: center; gap: 10px; font: var(--weight-bold) var(--size-heading)/1.3 var(--sans); }
+      .x-sechead h2::before { content: ""; width: 4px; height: 20px; border-radius: 2px; background: var(--x-teal-strong); }
       .x-sechead p { font: var(--type-caption); color: var(--x-ink-2); }
+
       .x-covgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; align-items: start; }
       .x-cov { --s: var(--x-green); border: 1px solid var(--x-line); border-radius: 10px; background: var(--x-surface); }
       .x-cov.is-partial { --s: var(--x-amber); }
@@ -185,15 +212,15 @@
         .c-country { width: 14%; } .c-cat { width: 17%; } .c-due { width: 14%; } .c-link { width: 16%; }
       }
       @media (max-width: 760px) {
-        .x-hero__in { padding: 16px var(--gutter) 56px; gap: 8px; }
-        .x-brandrow { gap: 12px; }
-        .x-logo { height: 52px; }
-        .x-kpis { gap: 8px; margin-top: -46px; }
-        .x-kpi { padding: 9px 10px; }
-        .x-kpi b { font-size: 22px; }
-        .x-board { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter) 6px; }
-        .x-cc { min-height: var(--tap); flex: none; }
-        .x-zero { display: none; }
+        .x-hero__in { padding-bottom: 100px; }
+        .x-logo { height: 76px; }
+        .x-btn { width: 100%; justify-content: center; }
+        .x-actions { width: 100%; }
+        .x-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -76px; gap: 8px; }
+        .x-kpi { padding: 12px; }
+        .x-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .x-cc { padding: 12px; gap: 8px; min-width: 0; }
+        .x-cc__foot { flex-wrap: wrap; gap: 2px 8px; }
         .x-filters { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .x-filters .x-search { grid-column: 1 / -1; }
         .x-filters #f-more { display: inline-flex; grid-column: 1 / -1; }
@@ -228,19 +255,30 @@
       <header class="x-hero">
         <img class="x-hero__img" src="apac_hero.jpg" alt="" />
         <div class="x-hero__in">
+          <p class="x-eyebrow">מעקב רכש ביטחוני · אסיה פסיפיק</p>
           <div class="x-brandrow">
             <span class="x-logo"><img src="apac_logo.jpg" alt="Asia-Pacific Division" /></span>
-            <div>
-              <h1>מכרזים ביטחוניים – אסיה פסיפיק</h1>
-              <p class="x-hero__sub">סריקה אחרונה: <b id="util-scan"></b> · מכרזים שמועדם עבר נסגרים מדי יום, עודכן <b id="last-scan"></b></p>
-            </div>
+            <h1>דשבורד מכרזים ביטחוניים&nbsp;– אסיה פסיפיק</h1>
           </div>
+          <p class="x-hero__sub">12 מדינות: יפן, קוריאה הדרומית, הודו, נפאל, סרי לנקה, אוסטרליה, ניו זילנד, תאילנד, וייטנאם, פיג'י, סינגפור, הפיליפינים</p>
           <details class="x-about"><summary>מה מוצג כאן?</summary><p id="filter-rule"></p><p id="verify-note"></p></details>
+          <div class="x-stamps">
+            <span class="x-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>עודכן לאחרונה: <b id="last-scan"></b></span>
+            <span class="x-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>סריקה אחרונה: <b id="util-scan"></b></span>
+            <span class="x-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>סריקה הבאה: <b>לפי בקשה בלבד</b></span>
+          </div>
+          <div class="x-actions">
+            <button class="x-btn x-btn--primary" type="button" id="export-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>ייצוא לאקסל (כל המכרזים הפתוחים)</button>
+            <button class="x-btn x-btn--ghost" type="button" id="export-filtered"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg>ייצוא לאקסל (לפי הסינון)</button>
+          </div>
         </div>
       </header>
       <main class="main x-app">
         <section class="x-kpis" id="kpis" aria-label="סינון מהיר"></section>
-        <section class="x-board" id="country-chips" aria-label="סינון לפי מדינה"></section>
+        <section aria-labelledby="by-country">
+          <div class="x-sechead"><h2 id="by-country">לוח אזורי: מכרזים פתוחים לפי מדינה</h2><p>לחיצה על מדינה מסננת את הטבלה</p></div>
+          <div class="x-board" id="country-chips"></div>
+        </section>
 
         <section aria-label="סינון" class="x-filters" id="filters">
           <label class="x-field x-search"><span>חיפוש</span><input type="search" id="f-q" placeholder="נושא, גוף או מספר מכרז" /></label>
@@ -401,12 +439,18 @@
 
         const BIG = 1e6;
         const KPIS = [
-          { k: "", label: "מכרזים פתוחים", f: () => true },
-          { k: "soon", label: "נסגרים תוך 7 ימים", cls: "red", f: (r) => r._days != null && r._days <= 7 },
-          { k: "new", label: "חדשים מהסריקה האחרונה", cls: "gold", f: (r) => !!r._new },
-          { k: "foreign", label: "מתאימים ליצואנים זרים", cls: "green", f: (r) => r._fv === 2 },
-          { k: "big", label: "מעל מיליון $ (ידוע או משוער)", f: (r) => r._worth >= BIG },
-          { k: "uniq", label: "תחומים ייחודיים", f: (r) => r._uniq }
+          { k: "", label: "מכרזים פתוחים", cls: "", f: () => true,
+            icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>' },
+          { k: "new", label: "חדשים מהסריקה האחרונה", cls: "gold", f: (r) => !!r._new,
+            icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 18.5 12 15.6 7 18.5l1.4-5.7L4 9l5.8-.7z"/></svg>' },
+          { k: "soon", label: "נסגרים תוך 7 ימים", cls: "red", f: (r) => r._days != null && r._days <= 7,
+            icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>' },
+          { k: "countries", label: "מדינות עם מכרזים פתוחים", cls: "", f: null,
+            icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>' },
+          { k: "big", label: "מעל מיליון $ (ידוע או משוער)", cls: "", f: (r) => r._worth >= BIG,
+            icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1.3-4.5-3"/></svg>' },
+          { k: "uniq", label: "ייחודיים", cls: "gold", f: (r) => r._uniq,
+            icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>' }
         ];
         const EMPTY = { q: "", country: "", cat: "", type: "", due: "", foreign: "", kpi: "", spare: "", sort: "due", dir: "" };
         const state = Object.assign({}, EMPTY);
@@ -456,6 +500,9 @@
         const nUnv = ROWS.filter((r) => r._unverified).length;
         $("verify-note").textContent = nUnv ? `${nUnv} מכרזים מסומנים "לא אומת בפורטל": הפרטים שלהם הגיעו מאתר מראה או מכתבה, כי הפורטל הרשמי לא נגיש מכאן.` : "";
 
+        // Coverage status, read from the scan note
+        const covState = (t) => !t || /דף ריק|לא נסרק\.?$/.test(t) ? "none" : /לא הגיב|לא אומת|לא נבדק|לא נגיש|חסומ?[^נ]|CAPTCHA|לא ניתן|אי אפשר|מגבלת זמן/.test(t) ? "partial" : "full";
+
         // Options that exist in the data
         const count = (f) => ROWS.filter(f).length;
         const COUNTRIES = Array.from(new Set(Object.keys(META.coverage || {}).concat(ROWS.map((r) => r[C.country]))));
@@ -468,12 +515,17 @@
 
         const SELECTS = { "f-cat": "cat", "f-due": "due", "f-type": "type", "f-foreign": "foreign", "f-sort": "sort" };
         function drawControls() {
-          $("kpis").innerHTML = KPIS.map((k) => `<button type="button" class="x-kpi${k.cls ? " x-kpi--" + k.cls : ""}" data-k="${k.k}" aria-pressed="${k.k ? state.kpi === k.k : !activeList().length}"><b>${count(k.f)}</b><span>${k.label}</span></button>`).join("");
-          const zero = COUNTRIES.filter((c) => !nCountry[c]);
-          $("country-chips").innerHTML = COUNTRIES.filter((c) => nCountry[c]).map((c) => {
-            const nw = count((r) => r[C.country] === c && r._new);
-            return `<button type="button" class="x-cc" data-c="${esc(c)}" aria-pressed="${state.country === c}">${flag(c)}${esc(c)} <b>${nCountry[c]}</b>${nw ? `<small>${nw === 1 ? "חדש" : nw + " חדשים"}</small>` : ""}</button>`;
-          }).join("") + (zero.length ? `<p class="x-zero">ללא מכרזים פתוחים: ${zero.map(esc).join(", ")}</p>` : "");
+          $("kpis").innerHTML = KPIS.map((k) => {
+            const n = k.f ? count(k.f) : COUNTRIES.filter((c) => nCountry[c]).length;
+            const on = k.f && (k.k ? state.kpi === k.k : !activeList().length);
+            return `<button type="button" class="x-kpi${k.cls ? " x-kpi--" + k.cls : ""}" data-k="${k.k}"${k.f ? ` aria-pressed="${on}"` : ""}><span class="x-kpi__icon">${k.icon}</span><span class="x-kpi__fig">${n}</span><span class="x-kpi__label">${k.label}</span></button>`;
+          }).join("");
+          $("country-chips").innerHTML = COUNTRIES.map((c) => {
+            const n = nCountry[c], pct = Math.round((n / (ROWS.length || 1)) * 100), nw = count((r) => r[C.country] === c && r._new);
+            const foot = !n ? `<span>${covState((META.coverage || {})[c]) === "none" ? "לא נבדק בסריקה" : "אין מכרזים פתוחים"}</span>`
+              : `<span>${pct}% מהסך</span>` + (nw ? `<span class="x-cc__new">${nw === 1 ? "חדש אחד" : nw + " חדשים"}</span>` : `<span>${n === 1 ? "מכרז פתוח" : "מכרזים פתוחים"}</span>`);
+            return `<button type="button" class="x-cc${n ? "" : " is-zero"}" data-c="${esc(c)}" aria-pressed="${state.country === c}"${n ? "" : " disabled"}><span class="x-cc__flag" aria-hidden="true">${flag(c)}</span><span class="x-cc__name">${esc(c)}</span><span class="x-cc__n">${n}</span><span class="x-cc__bar" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="x-cc__foot">${foot}</span></button>`;
+          }).join("");
           if ($("f-q").value !== state.q) $("f-q").value = state.q;
           Object.keys(SELECTS).forEach((id) => { $(id).value = state[SELECTS[id]]; $(id).classList.toggle("is-set", state[SELECTS[id]] !== EMPTY[SELECTS[id]]); });
           $("f-spare").setAttribute("aria-pressed", String(!!state.spare));
@@ -500,14 +552,13 @@
         const refocus = (sel) => { const el = document.querySelector(sel); if (el) el.focus({ preventScroll: true }); };
         $("kpis").addEventListener("click", (e) => {
           const b = e.target.closest(".x-kpi"); if (!b) return;
-          const k = b.dataset.k; if (k) change({ kpi: state.kpi === k ? "" : k }); else clearAll();
+          const k = b.dataset.k; if (k === "countries") { $("by-country").scrollIntoView({ block: "start" }); return; } if (k) change({ kpi: state.kpi === k ? "" : k }); else clearAll();
           refocus(`.x-kpi[data-k="${k}"]`);
         });
         $("country-chips").addEventListener("click", (e) => {
           const b = e.target.closest(".x-cc"); if (!b) return;
-          const c = b.dataset.c, left = $("country-chips").scrollLeft;
+          const c = b.dataset.c;
           change({ country: state.country === c ? "" : c });
-          $("country-chips").scrollLeft = left;
           refocus(`.x-cc[data-c="${CSS.escape(c)}"]`);
         });
         $("f-q").addEventListener("input", (e) => change({ q: e.target.value }));
@@ -589,7 +640,7 @@
           $("count-line").innerHTML = current.length === ROWS.length ? `<b>${ROWS.length}</b> מכרזים` : `<b>${current.length}</b> מתוך ${ROWS.length} מכרזים`;
           $("active").innerHTML = act.map(([k, t]) => `<button type="button" class="x-on" data-k="${k}" aria-label="הסרת הסינון ${esc(t)}">${esc(t)} ✕</button>`).join("") + (act.length > 1 ? '<button type="button" class="x-clear">ניקוי הכול</button>' : "");
           $("export-label").textContent = `${WEB ? "העתקה" : "הורדה"} לאקסל (${current.length})`;
-          $("export").disabled = !current.length;
+          $("export").disabled = $("export-filtered").disabled = !current.length;
           $("tbody").innerHTML = shown.length ? shown.map(rowHtml).join("") : `<tr><td class="x-empty" colspan="${HEAD.length}">אין מכרזים שמתאימים לסינון. <button type="button" class="x-clear">ניקוי הסינון</button></td></tr>`;
           $("showmore").innerHTML = shown.length < current.length ? `<button type="button" class="x-tbtn">הצגת עוד ${Math.min(PAGE, current.length - shown.length)} מכרזים</button>` : "";
         }
@@ -618,9 +669,8 @@
         document.addEventListener("click", (e) => { const el = e.target.closest("[data-copy]"); if (el) { copyText(el.dataset.copy); toast(`המספר הועתק: ${el.dataset.copy}`); } });
         $("copy-link").addEventListener("click", () => { const h = hashText(); copyText(location.href.split("#")[0] + (h ? "#" + h : "")); toast(h ? "הועתק קישור לתצוגה עם הסינון הנוכחי" : "הועתק קישור לאתר"); });
 
-        // Coverage: the status is read from the scan note
+        // Coverage
         const cov = META.coverage || {}, STATE = { full: "נבדק", partial: "נבדק חלקית", none: "לא נבדק" };
-        const covState = (t) => !t || /דף ריק|לא נסרק\.?$/.test(t) ? "none" : /לא הגיב|לא אומת|לא נבדק|לא נגיש|חסומ?[^נ]|CAPTCHA|לא ניתן|אי אפשר|מגבלת זמן/.test(t) ? "partial" : "full";
         const nCov = { full: 0, partial: 0, none: 0 };
         $("coverage-list").innerHTML = COUNTRIES.map((c) => {
           const s = covState(cov[c]); nCov[s]++;
@@ -631,22 +681,25 @@
         const fbar = $("filters"), setFh = () => document.documentElement.style.setProperty("--x-fh", fbar.offsetHeight + "px");
         setFh(); if (window.ResizeObserver) new ResizeObserver(setFh).observe(fbar);
 
-        // Export: always what is on screen
+        // Export: everything open, or what is on screen
         function download(bytes, name) {
           const a = document.createElement("a");
           a.href = URL.createObjectURL(new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" })); a.download = name;
           document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
         }
-        $("export").addEventListener("click", () => {
+        const exportRows = (list) => {
           try {
             if (WEB) {
-              copyText([COLS.join("\t")].concat(current.map((r) => COLS.map((c) => String(r[c] == null ? "" : r[c]).replace(/[\t\r\n]+/g, " ")).join("\t"))).join("\r\n"));
-              toast(`הועתקו ${current.length} מכרזים. אפשר להדביק באקסל (Ctrl+V)`); return;
+              copyText([COLS.join("\t")].concat(list.map((r) => COLS.map((c) => String(r[c] == null ? "" : r[c]).replace(/[\t\r\n]+/g, " ")).join("\t"))).join("\r\n"));
+              toast(`הועתקו ${list.length} מכרזים. אפשר להדביק באקסל (Ctrl+V)`); return;
             }
             const day = (/^[\d.]+/.exec(META.last_update || META.last_scan || "") || ["data"])[0].replace(/\./g, "-");
-            download(buildXlsx(current), `defense-tenders-apac-${day}.xlsx`); toast(`הקובץ הורד: ${current.length} מכרזים`);
+            download(buildXlsx(list), `defense-tenders-apac-${day}.xlsx`); toast(`הקובץ הורד: ${list.length} מכרזים`);
           } catch (err) { toast("הייצוא נכשל, נסו שוב"); }
-        });
+        };
+        $("export").addEventListener("click", () => exportRows(current));
+        $("export-filtered").addEventListener("click", () => exportRows(current));
+        $("export-all").addEventListener("click", () => exportRows(ROWS));
 
         // Minimal XLSX writer (stored zip, inline strings)
         const enc = new TextEncoder();
