@@ -552,7 +552,7 @@
         const refocus = (sel) => { const el = document.querySelector(sel); if (el) el.focus({ preventScroll: true }); };
         $("kpis").addEventListener("click", (e) => {
           const b = e.target.closest(".x-kpi"); if (!b) return;
-          const k = b.dataset.k; if (k === "countries") { $("by-country").scrollIntoView({ block: "start" }); return; } if (k) change({ kpi: state.kpi === k ? "" : k }); else clearAll();
+          const k = b.dataset.k; if (k === "countries") { $("by-country").scrollIntoView({ block: "start", behavior: "instant" }); return; } if (k) change({ kpi: state.kpi === k ? "" : k }); else clearAll();
           refocus(`.x-kpi[data-k="${k}"]`);
         });
         $("country-chips").addEventListener("click", (e) => {
